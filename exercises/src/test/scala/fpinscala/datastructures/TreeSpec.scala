@@ -26,8 +26,19 @@ class TreeSpec extends AnyFunSuite {
   // 3.27 depth, 3.28 map, 3.29 fold) in the Tree companion object,
   // add assertions here, e.g.:
   //
-  //   assert(Tree.size(tree) == 5)
-  //   assert(Tree.maximum(tree) == 3)
-  //   assert(Tree.depth(tree) == 2)
-  //   assert(Tree.map(tree)(_ + 1) == Branch(Branch(Leaf(2), Leaf(3)), Leaf(4)))
+  test("szie") {
+    assert(Tree.size(tree) == 5)
+  }
+  test("maximum") {
+    assert(Tree.maximum(tree) == 3)
+  }
+  test("depth") {
+    assert(Tree.depth(tree) == 2)
+  }
+  test("map") {
+    assert(Tree.map(tree)(_ + 1) == Branch(Branch(Leaf(2), Leaf(3)), Leaf(4)))
+  }
+  test("fold") {
+     assert(Tree.fold(tree, 0, (a: Int, b: Int) => a + b) == 6)
+  }
 }
